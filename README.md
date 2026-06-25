@@ -1,6 +1,6 @@
 ---
 title: LinguaLens PrismOS
-emoji: 🌐
+emoji: 🧠
 colorFrom: purple
 colorTo: blue
 sdk: gradio
@@ -9,7 +9,7 @@ app_file: app.py
 python_version: 3.10.1
 fullWidth: true
 header: mini
-short_description: Multimodal language detection for text, images, documents, CSV data, and voice.
+short_description: Multimodal AI for text, files, images and speech
 startup_duration_timeout: 1h
 models:
   - papluca/xlm-roberta-base-language-detection
