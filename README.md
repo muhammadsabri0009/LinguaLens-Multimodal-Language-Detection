@@ -1,5 +1,4 @@
 ---
-
 title: "LinguaLens PrismOS"
 emoji: "🧠"
 colorFrom: "purple"
@@ -13,20 +12,18 @@ header: "mini"
 short_description: "Multimodal AI for text, images, files and speech"
 startup_duration_timeout: "1h"
 models:
-
-* "papluca/xlm-roberta-base-language-detection"
-  tags:
-* language-detection
-* natural-language-processing
-* machine-learning
-* multimodal
-* gradio
-* transformers
-* ocr
-* speech
-* whisper
-* roman-urdu
-
+  - "papluca/xlm-roberta-base-language-detection"
+tags:
+  - language-detection
+  - natural-language-processing
+  - machine-learning
+  - multimodal
+  - gradio
+  - transformers
+  - ocr
+  - speech
+  - whisper
+  - roman-urdu
 ---
 
 # LinguaLens PrismOS
@@ -145,13 +142,6 @@ Roman Urdu diagnostics are displayed only when the final prediction is:
 * **Roman Urdu + English**
 
 They remain hidden for unrelated languages such as French, Spanish, Italian, German, and English.
-
-## PrismOS User Interface
-
-The interface includes:
-
-* Responsive premium homepage
-* Workspace navigation Spanish, Italian, German, and English.
 
 ## PrismOS User Interface
 
