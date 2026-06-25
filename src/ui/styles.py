@@ -885,4 +885,526 @@ footer:not(.ll-footer) { display: none !important; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
 }
+
+/* ======================================================================
+   HUGGING FACE HOME PAGE FAIL-SAFE
+   ----------------------------------------------------------------------
+   The home tab must never depend on IntersectionObserver/SSR hydration to
+   become visible. Other pages keep their normal reveal motion.
+   ====================================================================== */
+#home-tab .reveal-on-scroll,
+#home-tab .reveal-on-scroll[data-ll-reveal="true"],
+#home-tab .reveal-on-scroll.is-visible,
+#home-tab .reveal-on-scroll[data-ll-reveal="true"].is-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+#home-tab .ll-hero-content {
+    animation: ll-home-safe-entry .62s var(--ll-ease) both;
+}
+
+#home-tab .ll-hero-machine {
+    animation: ll-home-safe-entry .78s .08s var(--ll-ease) both;
+}
+
+#home-tab .ll-bento-card {
+    animation: ll-home-safe-entry .58s var(--ll-ease) both;
+}
+
+#home-tab .ll-bento-card:nth-child(2) { animation-delay: .04s; }
+#home-tab .ll-bento-card:nth-child(3) { animation-delay: .08s; }
+#home-tab .ll-bento-card:nth-child(4) { animation-delay: .12s; }
+#home-tab .ll-bento-card:nth-child(5) { animation-delay: .16s; }
+#home-tab .ll-bento-card:nth-child(6) { animation-delay: .20s; }
+#home-tab .ll-bento-card:nth-child(7) { animation-delay: .24s; }
+
+@keyframes ll-home-safe-entry {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home-tab .ll-hero-content,
+    #home-tab .ll-hero-machine,
+    #home-tab .ll-bento-card {
+        animation: none !important;
+    }
+}
+
+
+/* ======================================================================
+   HOSTED GRADIO STABILITY + TRUE MOBILE RESPONSIVENESS
+   ----------------------------------------------------------------------
+   These final rules intentionally override viewport-height feedback loops,
+   reveal hiding, and desktop-only transforms that can break inside the
+   Hugging Face iframe or on narrow mobile screens.
+   ====================================================================== */
+
+html,
+body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    overscroll-behavior-x: none;
+}
+
+body {
+    position: relative;
+}
+
+.gradio-container,
+.gradio-container > div,
+#ll-app-tabs,
+#ll-app-tabs > div,
+#home-tab,
+#text-tab,
+#image-tab,
+#file-tab,
+#csv-tab,
+#voice-tab,
+#evaluation-tab,
+#about-tab,
+.ll-home {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-x: clip !important;
+}
+
+.gradio-container {
+    display: block !important;
+}
+
+.gradio-container img,
+.gradio-container video,
+.gradio-container canvas,
+.gradio-container svg {
+    max-width: 100%;
+}
+
+.gradio-container button,
+.gradio-container input,
+.gradio-container textarea,
+.gradio-container select,
+.gradio-container table,
+.gradio-container pre,
+.gradio-container code {
+    max-width: 100%;
+}
+
+.gradio-container p,
+.gradio-container h1,
+.gradio-container h2,
+.gradio-container h3,
+.gradio-container h4,
+.gradio-container span,
+.gradio-container small,
+.gradio-container strong,
+.gradio-container td,
+.gradio-container th {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Never use hidden-on-load animation states in hosted mode. */
+.reveal-on-scroll,
+.reveal-on-scroll[data-ll-reveal="true"],
+.reveal-on-scroll.is-visible,
+.reveal-on-scroll[data-ll-reveal="true"].is-visible,
+#home-tab .reveal-on-scroll,
+#home-tab .reveal-on-scroll[data-ll-reveal="true"],
+#home-tab .reveal-on-scroll.is-visible,
+#home-tab .reveal-on-scroll[data-ll-reveal="true"].is-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.ll-tab-enter,
+#home-tab .ll-hero-content,
+#home-tab .ll-hero-machine,
+#home-tab .ll-bento-card {
+    animation: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Avoid iframe auto-height feedback caused by nested 100vh sections. */
+.ll-hero-section {
+    min-height: 0 !important;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr) !important;
+    overflow: clip !important;
+}
+
+.ll-hero-content,
+.ll-hero-machine,
+.ll-machine-frame,
+.ll-machine-core,
+.ll-section-shell,
+.ll-process-section,
+.ll-engine-section,
+.ll-section-heading,
+.ll-bento-grid,
+.ll-bento-card,
+.ll-process-track,
+.ll-workspace-page,
+.ll-workspace-grid,
+.ll-panel,
+.ll-about-page,
+.ll-about-hero,
+.ll-about-grid,
+.ll-architecture-panel,
+.ll-footer {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.ll-machine-frame {
+    width: min(520px, 100%) !important;
+}
+
+.ll-bento-grid,
+.ll-process-track,
+.ll-about-grid,
+.ll-kpi-grid,
+.ll-result-meta-grid,
+.ll-model-evidence,
+.ll-architecture-flow {
+    width: 100%;
+}
+
+/* Touch devices should not inherit hover/tilt transforms. */
+@media (hover: none), (pointer: coarse) {
+    .ll-bento-card,
+    .ll-bento-card:hover,
+    .ll-machine-frame,
+    .ll-hero-machine:hover .ll-machine-frame,
+    .ll-primary-cta,
+    .ll-primary-cta:hover,
+    .ll-secondary-cta,
+    .ll-secondary-cta:hover,
+    .ll-command-button,
+    .ll-command-button:hover,
+    .ll-theme-button,
+    .ll-theme-button:hover {
+        transform: none !important;
+    }
+
+    .ll-glow-a,
+    .ll-glow-b,
+    .ll-radar-ring,
+    .ll-radar-scan,
+    .ll-node,
+    .ll-online-chip i,
+    .ll-floating-label {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 1180px) {
+    .ll-hero-section {
+        grid-template-columns: 1fr !important;
+    }
+
+    .ll-hero-machine {
+        min-height: 440px !important;
+    }
+
+    .ll-machine-frame {
+        width: min(560px, 100%) !important;
+    }
+}
+
+@media (max-width: 860px) {
+    body::after {
+        opacity: 0 !important;
+    }
+
+    .ll-topbar {
+        width: 100% !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        gap: 10px !important;
+        padding: 10px 14px !important;
+    }
+
+    .ll-topbar-actions {
+        gap: 6px !important;
+    }
+
+    .ll-hero-section {
+        width: 100% !important;
+        padding: 52px 18px 66px !important;
+        gap: 34px !important;
+    }
+
+    .ll-hero-content {
+        width: 100% !important;
+    }
+
+    .ll-hero-content h1 {
+        font-size: clamp(42px, 11vw, 68px) !important;
+        line-height: .98 !important;
+        letter-spacing: -.055em !important;
+    }
+
+    .ll-hero-machine {
+        width: 100% !important;
+        min-height: 390px !important;
+    }
+
+    .ll-machine-frame {
+        width: min(520px, 100%) !important;
+        transform: none !important;
+    }
+
+    .ll-section-shell,
+    .ll-process-section {
+        width: 100% !important;
+        padding: 64px 18px !important;
+    }
+
+    .ll-engine-section {
+        width: calc(100% - 36px) !important;
+        margin: 0 18px 80px !important;
+        padding: 30px 22px !important;
+    }
+
+    .ll-workspace-page,
+    .ll-about-page {
+        width: calc(100% - 24px) !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .ll-footer {
+        width: 100% !important;
+        padding: 24px 18px !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .ll-topbar {
+        position: sticky !important;
+        min-height: 62px !important;
+    }
+
+    .ll-brand {
+        gap: 8px !important;
+        min-width: 0 !important;
+    }
+
+    .ll-brand-wordmark {
+        min-width: 0 !important;
+    }
+
+    .ll-brand-wordmark strong {
+        font-size: 15px !important;
+        white-space: nowrap;
+    }
+
+    .ll-hero-section {
+        padding: 42px 14px 54px !important;
+        gap: 24px !important;
+    }
+
+    .ll-hero-badge {
+        max-width: 100% !important;
+        white-space: normal !important;
+        line-height: 1.45 !important;
+    }
+
+    .ll-hero-content h1 {
+        font-size: clamp(36px, 12.2vw, 50px) !important;
+        line-height: 1 !important;
+        letter-spacing: -.045em !important;
+    }
+
+    .ll-hero-content h1 span {
+        margin-top: 8px !important;
+    }
+
+    .ll-hero-content > p {
+        margin-top: 20px !important;
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+    }
+
+    .ll-hero-actions {
+        width: 100% !important;
+        gap: 9px !important;
+        margin-top: 26px !important;
+    }
+
+    .ll-primary-cta,
+    .ll-secondary-cta {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 50px !important;
+        padding-inline: 14px !important;
+    }
+
+    .ll-hero-proof {
+        grid-template-columns: 1fr !important;
+        margin-top: 28px !important;
+    }
+
+    .ll-hero-proof div {
+        width: 100% !important;
+        padding: 12px 0 !important;
+        border-bottom: 1px solid var(--ll-border);
+        flex-direction: row !important;
+        align-items: baseline !important;
+        gap: 8px !important;
+    }
+
+    .ll-hero-machine {
+        min-height: 320px !important;
+    }
+
+    .ll-machine-frame {
+        width: 100% !important;
+        max-width: 410px !important;
+        padding: 12px !important;
+        border-radius: 24px !important;
+        aspect-ratio: auto !important;
+    }
+
+    .ll-machine-core {
+        min-height: 235px !important;
+        height: auto !important;
+    }
+
+    .ll-core-logo {
+        width: 88px !important;
+        height: 88px !important;
+        border-radius: 26px !important;
+    }
+
+    .ll-core-logo svg {
+        width: 66px !important;
+        height: 66px !important;
+    }
+
+    .ll-machine-readout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .ll-section-shell,
+    .ll-process-section {
+        padding: 54px 14px !important;
+    }
+
+    .ll-section-heading {
+        gap: 14px !important;
+        margin-bottom: 24px !important;
+    }
+
+    .ll-section-heading h2 {
+        font-size: clamp(32px, 10vw, 44px) !important;
+        letter-spacing: -.045em !important;
+    }
+
+    .ll-bento-grid,
+    .ll-process-track,
+    .ll-about-grid,
+    .ll-kpi-grid,
+    .ll-model-evidence,
+    .ll-result-meta-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .ll-bento-card,
+    .ll-bento-text,
+    .ll-bento-image,
+    .ll-bento-file,
+    .ll-bento-voice,
+    .ll-bento-csv,
+    .ll-bento-evaluation,
+    .ll-bento-about {
+        width: 100% !important;
+        min-height: 260px !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        padding: 20px !important;
+    }
+
+    .ll-card-arrow {
+        right: 16px !important;
+        bottom: 16px !important;
+    }
+
+    .ll-process-track article {
+        min-height: 170px !important;
+    }
+
+    .ll-engine-section {
+        width: calc(100% - 28px) !important;
+        margin: 0 14px 60px !important;
+        padding: 25px 18px !important;
+        border-radius: 25px !important;
+    }
+
+    .ll-workspace-page,
+    .ll-about-page {
+        width: calc(100% - 16px) !important;
+        padding-top: 22px !important;
+        padding-bottom: 70px !important;
+    }
+
+    .ll-workspace-hero,
+    .ll-panel,
+    .ll-about-hero,
+    .ll-architecture-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .ll-workspace-hero h1,
+    .ll-about-hero h1 {
+        font-size: clamp(34px, 11vw, 46px) !important;
+    }
+
+    .ll-about-mark {
+        width: min(170px, 58vw) !important;
+        height: min(170px, 58vw) !important;
+    }
+
+    .ll-table-wrap,
+    .ll-data-tabs,
+    .ll-technical-accordion {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .ll-table-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ll-footer-meta {
+        display: none !important;
+    }
+
+    .ll-command-backdrop {
+        padding: 8vh 10px 14px !important;
+    }
+
+    .ll-command-palette {
+        width: 100% !important;
+        max-height: 84dvh !important;
+        overflow-y: auto !important;
+        border-radius: 22px !important;
+        padding: 15px !important;
+    }
+}
+
 """

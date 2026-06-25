@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
+
+# Force client-side rendering even when the Hugging Face Gradio runner
+# creates the launch configuration on our behalf.
+os.environ["GRADIO_SSR_MODE"] = "false"
 
 import gradio as gr
 
@@ -13,7 +18,7 @@ from src.ui.theme import APP_JS
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 SERVER_NAME = "0.0.0.0"
-SERVER_PORT = int(__import__("os").getenv("PORT", "7860"))
+SERVER_PORT = int(os.getenv("PORT", "7860"))
 
 REQUIRED_PROJECT_PATHS = (
     "src",
@@ -42,7 +47,6 @@ def validate_project_structure() -> None:
 
 
 def create_theme() -> gr.Theme:
-    """A neutral base; the PrismOS visual system is defined in custom CSS."""
     return gr.themes.Base(
         primary_hue="violet",
         secondary_hue="orange",
@@ -55,19 +59,22 @@ def create_theme() -> gr.Theme:
     )
 
 
-def main() -> None:
-    validate_project_structure()
+# A module-level Blocks object is easier for Gradio and Hugging Face to
+# discover than an object created only inside main().
+validate_project_structure()
+demo = create_app()
+demo.queue(default_concurrency_limit=1, max_size=24)
 
+
+def main() -> None:
     print("\n" + "=" * 70)
     print("  LinguaLens PrismOS — Multimodal Language Intelligence")
     print("=" * 70)
     print(f"  Project root : {PROJECT_ROOT}")
     print(f"  Server       : http://{SERVER_NAME}:{SERVER_PORT}")
+    print("  Rendering    : client-side mode (SSR disabled for PrismOS UI stability)")
     print("  First model loads may take longer because models are cached locally.")
     print("  Press Ctrl + C to stop the application.\n")
-
-    demo = create_app()
-    demo.queue(default_concurrency_limit=1, max_size=24)
 
     favicon = PROJECT_ROOT / "assets" / "favicon.svg"
 
@@ -83,6 +90,7 @@ def main() -> None:
         favicon_path=favicon if favicon.exists() else None,
         footer_links=[],
         max_file_size="50mb",
+        ssr_mode=False,
     )
 
 
