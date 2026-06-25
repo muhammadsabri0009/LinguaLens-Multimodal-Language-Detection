@@ -1,4 +1,10 @@
 ---
+## Live Demo
+
+Try LinguaLens online:
+
+**[Open LinguaLens on Hugging Face Spaces](https://huggingface.co/spaces/sabri2907/LinguaLens-Multimodal-Language-Detection)**
+
 title: LinguaLens PrismOS
 emoji: 🧠
 colorFrom: purple
