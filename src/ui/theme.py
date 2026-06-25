@@ -74,10 +74,16 @@ APP_JS = r"""
 
     const setupReveal = () => {
         const nodes = document.querySelectorAll(".reveal-on-scroll:not([data-ll-reveal])");
-        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-            nodes.forEach((node) => node.classList.add("is-visible"));
+        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+        if (reducedMotion || !("IntersectionObserver" in window)) {
+            nodes.forEach((node) => {
+                node.dataset.llReveal = "true";
+                node.classList.add("is-visible");
+            });
             return;
         }
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -86,9 +92,20 @@ APP_JS = r"""
                 }
             });
         }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" });
+
         nodes.forEach((node) => {
             node.dataset.llReveal = "true";
-            observer.observe(node);
+
+            const rect = node.getBoundingClientRect();
+            const alreadyVisible =
+                rect.top < window.innerHeight * 1.05 &&
+                rect.bottom > 0;
+
+            if (alreadyVisible) {
+                node.classList.add("is-visible");
+            } else {
+                observer.observe(node);
+            }
         });
     };
 

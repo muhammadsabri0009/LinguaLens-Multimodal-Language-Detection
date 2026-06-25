@@ -732,8 +732,21 @@ footer:not(.ll-footer) { display: none !important; }
    REVEAL / TAB TRANSITIONS / ANIMATIONS
    ====================================================================== */
 
-.reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .72s var(--ll-ease), transform .72s var(--ll-ease); }
-.reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+/* Content stays visible unless JavaScript explicitly enables reveal motion.
+   This prevents an empty homepage when the hosted Gradio DOM renders late. */
+.reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+}
+.reveal-on-scroll[data-ll-reveal="true"] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .72s var(--ll-ease), transform .72s var(--ll-ease);
+}
+.reveal-on-scroll[data-ll-reveal="true"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 .ll-tab-enter { animation: ll-tab-enter .44s var(--ll-ease) both; }
 @keyframes ll-tab-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes ll-result-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
