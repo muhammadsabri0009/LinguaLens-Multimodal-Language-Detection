@@ -1,0 +1,34 @@
+# Virtual environments
+venv/
+.venv/
+test_venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local model/download caches
+.cache/
+.gradio/
+.huggingface/
+
+# Temporary and generated outputs
+*.tmp
+*.log
+outputs/
+reports/
+current_packages.txt
+project_files.txt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep the trained custom model in the submitted project
+!models/custom_language_model.joblib

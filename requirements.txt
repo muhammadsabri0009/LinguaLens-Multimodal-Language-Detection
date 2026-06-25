@@ -1,0 +1,30 @@
+# LinguaLens — runtime dependencies
+# Required Python version: Python 3.10.x
+# Tested project interpreter: Python 3.10.1
+
+gradio==6.19.0
+
+# Data processing and evaluation
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.3
+openpyxl==3.1.5
+
+# Text language detection
+langdetect==1.0.9
+transformers==5.10.2
+sentencepiece==0.2.1
+torch==2.12.0
+torchvision==0.27.0
+
+# Voice language detection
+faster-whisper==1.2.1
+
+# Image OCR
+EasyOCR==1.7.2
+Pillow==12.2.0
+
+# Document processing
+PyMuPDF==1.27.2.3
+python-docx==1.2.0
