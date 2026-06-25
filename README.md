@@ -10,7 +10,7 @@ app_file: "app.py"
 python_version: "3.10.1"
 fullWidth: true
 header: "mini"
-short_description: "Multimodal AI for text, files, images and speech"
+short_description: "Multimodal AI for text, images, files and speech"
 startup_duration_timeout: "1h"
 models:
 
@@ -31,29 +31,35 @@ models:
 
 # LinguaLens PrismOS
 
-**LinguaLens** is an advanced multimodal language-detection system capable of analyzing text, images, documents, CSV datasets, and spoken audio through a unified and explainable workflow.
+**LinguaLens** is an advanced multimodal language-detection system capable of analyzing text, images, documents, CSV datasets, and spoken audio through one unified and explainable workflow.
 
-It combines Transformer-based detection, a custom-trained machine-learning classifier, OCR, speech recognition, script analysis, Roman Urdu detection, confidence evaluation, and hybrid decision logic to produce one final language prediction.
+It combines Transformer-based detection, a custom-trained machine-learning classifier, OCR, speech recognition, script analysis, Roman Urdu detection, confidence evaluation, and hybrid decision logic to generate one final language prediction.
 
 ## Live Application
 
 Try the deployed application on Hugging Face Spaces:
 
-**[Open LinguaLens PrismOS](https://huggingface.co/spaces/sabri2907/LinguaLens-Multimodal-Language-Detection)**
+[Open LinguaLens PrismOS](https://huggingface.co/spaces/sabri2907/LinguaLens-Multimodal-Language-Detection)
+
+## Source Code
+
+View the complete source code on GitHub:
+
+[Open the LinguaLens GitHub Repository](https://github.com/muhammadsabri0009/LinguaLens-Multimodal-Language-Detection)
 
 ## Project Overview
 
-LinguaLens provides multiple language-intelligence workspaces inside one responsive Gradio application:
+LinguaLens provides several language-intelligence workspaces inside one responsive Gradio application.
 
-| Workspace            | Purpose                                                          |
-| -------------------- | ---------------------------------------------------------------- |
-| Text Detection       | Detects the language of directly entered text                    |
-| Image Detection      | Extracts text through OCR and determines its language            |
-| Document Detection   | Supports TXT, DOCX, native PDF, and scanned PDF files            |
-| CSV Batch Processing | Detects languages across multiple dataset rows                   |
-| Voice Detection      | Analyzes spoken audio using acoustic and transcript evidence     |
-| Evaluation Dashboard | Measures model accuracy, precision, recall, F1-score, and errors |
-| About Workspace      | Explains the system architecture, models, and processing flow    |
+| Workspace            | Purpose                                                               |
+| -------------------- | --------------------------------------------------------------------- |
+| Text Detection       | Detects the language of directly entered text                         |
+| Image Detection      | Extracts visible text through OCR and detects its language            |
+| Document Detection   | Supports TXT, DOCX, native PDF, and scanned PDF files                 |
+| CSV Batch Processing | Detects languages across multiple dataset rows                        |
+| Voice Detection      | Analyzes spoken audio using acoustic and transcript evidence          |
+| Evaluation Dashboard | Measures accuracy, precision, recall, F1-score, and prediction errors |
+| About Workspace      | Explains the system architecture, models, and processing flow         |
 
 ## Main Capabilities
 
@@ -65,29 +71,29 @@ LinguaLens provides multiple language-intelligence workspaces inside one respons
 * Unicode script analysis
 * Confidence and decision-margin calculation
 * Hybrid evidence-based final decision
-* Roman Urdu rule layer
+* Dedicated Roman Urdu rule layer
 * Roman Urdu and English code-mixed detection
 
 ### Image and OCR Detection
 
 * EasyOCR-based text extraction
 * Automatic script-family routing
-* Latin, Arabic, Urdu, Hindi, Chinese, Japanese, Korean, Russian, and Thai OCR support
+* Support for Latin, Arabic, Urdu, Hindi, Chinese, Japanese, Korean, Russian, and Thai OCR profiles
 * OCR quality scoring
 * Low-resolution and low-quality warnings
-* Safe handling of unreliable OCR text
-* Language detection using extracted textual evidence
+* Safe handling of unreliable extracted text
+* Language detection using OCR evidence
 
 ### Document Detection
 
-Supported document formats include:
+Supported formats include:
 
 * `.txt`
 * `.docx`
 * Native text-based `.pdf`
-* Scanned and image-based `.pdf`
+* Scanned or image-based `.pdf`
 
-For PDF documents, LinguaLens first attempts native text extraction. When native text is unavailable, it automatically switches to OCR processing.
+For PDF files, LinguaLens first attempts native text extraction. When native text is unavailable, it automatically switches to OCR processing.
 
 ### CSV Batch Processing
 
@@ -95,7 +101,7 @@ For PDF documents, LinguaLens first attempts native text extraction. When native
 * Row-by-row language detection
 * Combined prediction output
 * Downloadable processed CSV files
-* Language distribution summaries
+* Language-distribution summaries
 * Confidence statistics
 * Error handling for empty or invalid rows
 
@@ -133,16 +139,23 @@ LinguaLens includes a dedicated Roman Urdu detection layer that evaluates:
 * Code-mixed Roman Urdu and English content
 * Transformer and custom-model agreement
 
-Roman Urdu diagnostics are shown only when the final prediction is:
+Roman Urdu diagnostics are displayed only when the final prediction is:
 
 * **Roman Urdu**
 * **Roman Urdu + English**
 
-They are hidden for unrelated languages such as French, Spanish, Italian, German, and English.
+They remain hidden for unrelated languages such as French, Spanish, Italian, German, and English.
 
-## User Interface
+## PrismOS User Interface
 
-The PrismOS interface includes:
+The interface includes:
+
+* Responsive premium homepage
+* Workspace navigation Spanish, Italian, German, and English.
+
+## PrismOS User Interface
+
+The interface includes:
 
 * Responsive premium homepage
 * Workspace navigation cards
@@ -158,7 +171,7 @@ The PrismOS interface includes:
 
 ## Technology Stack
 
-### Frontend and Interface
+### Interface
 
 * Gradio 6
 * Custom CSS
@@ -181,7 +194,7 @@ The PrismOS interface includes:
 * Whisper acoustic language identification
 * Transcript-based language validation
 
-### OCR and Documents
+### OCR and Document Processing
 
 * EasyOCR
 * PyMuPDF
@@ -193,7 +206,8 @@ The PrismOS interface includes:
 * Pandas
 * NumPy
 * Scikit-learn metrics
-* CSV and Excel report generation
+* CSV report generation
+* Excel report generation
 
 ## System Architecture
 
@@ -211,7 +225,7 @@ Input-Specific Processing
     │
     ├── Text Preprocessing
     ├── OCR Extraction
-    ├── PDF/DOCX Extraction
+    ├── PDF and DOCX Extraction
     ├── CSV Row Processing
     └── Whisper Transcription
             │
@@ -227,21 +241,21 @@ Language Analysis Layer
             │
             ▼
 Hybrid Decision Engine
-            │
-            ├── Confidence Calculation
-            ├── Model Agreement
-            ├── Decision Margin
-            └── Safety Checks
+    │
+    ├── Confidence Calculation
+    ├── Model Agreement
+    ├── Decision Margin
+    └── Safety Checks
             │
             ▼
 Final Language Result
 ```
 
-## Required Software
+## Requirements
 
-* Windows 10, Windows 11, Linux, or a compatible operating system
+* Windows 10, Windows 11, Linux, or another compatible operating system
 * Python **3.10.x**
-* Internet connection during initial pretrained-model downloads
+* Internet connection during the initial pretrained-model downloads
 * Recommended minimum: **8 GB RAM**
 * Recommended for smoother processing: **16 GB RAM**
 
@@ -253,7 +267,7 @@ Clone the repository:
 git clone https://github.com/muhammadsabri0009/LinguaLens-Multimodal-Language-Detection.git
 ```
 
-Open the project folder:
+Enter the project folder:
 
 ```powershell
 cd LinguaLens-Multimodal-Language-Detection
@@ -265,14 +279,14 @@ Create a Python 3.10 virtual environment:
 py -3.10 -m venv .venv
 ```
 
-Activate the environment on Windows:
+Activate it on Windows:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-Upgrade pip and install dependencies:
+Upgrade pip and install the required packages:
 
 ```powershell
 python -m pip install --upgrade pip
@@ -291,7 +305,7 @@ The local interface becomes available at:
 http://127.0.0.1:7860
 ```
 
-Windows users may also launch the project through:
+Windows users may also launch the application by running:
 
 ```text
 RUN_LINGUALENS.bat
@@ -305,7 +319,7 @@ During the first use, the following pretrained components may download or initia
 * Faster-Whisper speech model
 * EasyOCR recognition models
 
-Initial processing can take longer. Later runs are normally faster because the models are cached locally or within the active hosting environment.
+Initial processing may take longer. Later runs are normally faster because the models are cached locally or in the active hosting environment.
 
 ## Project Structure
 
@@ -350,7 +364,7 @@ LinguaLens-Multimodal-Language-Detection/
         └── theme.py
 ```
 
-## Application Flow
+## Application Workflow
 
 1. Open the LinguaLens homepage.
 2. Select Text, Image, Documents, CSV, Voice, Evaluation, or About.
@@ -360,25 +374,19 @@ LinguaLens-Multimodal-Language-Detection/
 6. Open **Advanced diagnostics** when detailed model evidence is required.
 7. Download generated CSV or evaluation reports where supported.
 
-## Deployment
+## Hugging Face Deployment
 
 LinguaLens is deployed through Hugging Face Spaces using the Gradio SDK.
 
 The Space automatically:
 
-1. Reads the configuration from this README file.
-2. Creates a Python 3.10 environment.
+1. Reads the configuration from the YAML metadata at the top of this README.
+2. Creates the configured Python environment.
 3. Installs packages from `requirements.txt`.
 4. Starts `app.py`.
 5. Serves the application through a public URL.
 
-The hosted version may take longer to start after inactivity because free hosting can pause unused applications and reload models when the Space wakes again.
-
-## GitHub Repository
-
-Source code and project documentation:
-
-**[LinguaLens on GitHub](https://github.com/muhammadsabri0009/LinguaLens-Multimodal-Language-Detection)**
+The hosted application may take longer to start after inactivity because free hosting can pause unused Spaces and reload the application and models when the Space wakes again.
 
 ## Author
 
@@ -391,7 +399,7 @@ Roll Number: 23018020009
 
 LinguaLens was developed as an academic Natural Language Processing project demonstrating:
 
-* Multimodal AI integration
+* Multimodal artificial intelligence
 * Transformer-based language detection
 * Custom machine-learning classification
 * OCR processing
