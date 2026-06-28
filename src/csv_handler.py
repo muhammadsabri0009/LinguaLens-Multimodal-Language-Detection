@@ -5,15 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.language_detector import (
-    decide_final_language,
-    get_baseline_predictions,
-    get_custom_ml_predictions,
-    get_transformer_predictions,
-)
-from src.preprocessing import preprocess_text
-from src.roman_urdu_detector import analyze_roman_urdu
-from src.script_detector import detect_script
+from src.language_detector import detect_language_data
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -22,6 +14,9 @@ OUTPUT_DIRECTORY = PROJECT_ROOT / "outputs"
 MAX_CSV_SIZE_MB = 10
 MAX_PROCESSING_ROWS = 50
 INPUT_PREVIEW_ROWS = 10
+CSV_USE_TRANSFORMER = os.getenv(
+    "LINGUALENS_CSV_USE_TRANSFORMER", "0"
+).strip().lower() in {"1", "true", "yes", "on"}
 
 SUPPORTED_EXTENSIONS = {".csv"}
 
@@ -327,73 +322,62 @@ def detect_single_csv_text(text) -> dict:
             "The selected cell does not contain usable text."
         )
 
-    cleaned_text = preprocess_text(original_text)
+    analysis = detect_language_data(
+        original_text,
+        source_hint={
+            "source": "csv",
+            "fast": True,
+            "skip_transformer": not CSV_USE_TRANSFORMER,
+        },
+    )
+    cleaned_text = analysis.get("cleaned_text", "")
 
     if len(cleaned_text) < 3:
         return create_empty_detection_result(
             "The text is too short for reliable language detection."
         )
 
-    script = detect_script(cleaned_text)
-    roman_analysis = analyze_roman_urdu(cleaned_text)
-
-    baseline_predictions = get_baseline_predictions(
-        cleaned_text
-    )
-
-    custom_predictions = get_custom_ml_predictions(
-        cleaned_text
-    )
-
-    (
-        transformer_predictions,
-        transformer_error,
-    ) = get_transformer_predictions(
-        cleaned_text
-    )
-
-    final_result = decide_final_language(
-        script=script,
-        roman_analysis=roman_analysis,
-        baseline_predictions=baseline_predictions,
-        custom_predictions=custom_predictions,
-        transformer_predictions=transformer_predictions,
-    )
+    final_result = analysis.get("final", {})
+    script_analysis = analysis.get("script_analysis", {})
+    transformer_predictions = analysis.get("transformer", [])
+    transformer_error = analysis.get("transformer_error", "")
 
     if transformer_predictions:
-        transformer_language = transformer_predictions[0][
-            "language"
-        ]
-
-        transformer_confidence = transformer_predictions[0][
-            "confidence"
-        ]
+        transformer_language = transformer_predictions[0].get(
+            "language", "Unavailable"
+        )
+        transformer_confidence = transformer_predictions[0].get(
+            "confidence", 0.0
+        )
     else:
         transformer_language = (
-            "Unavailable"
-            if transformer_error
-            else "No prediction"
+            "Skipped for fast CSV mode"
+            if "fast" in str(transformer_error).lower()
+            or "skipped" in str(transformer_error).lower()
+            else ("Unavailable" if transformer_error else "No prediction")
         )
-
         transformer_confidence = 0.0
 
     return {
-        "language": final_result["language"],
-        "confidence": round(
-            float(final_result["confidence"]),
-            2,
+        "language": final_result.get(
+            "language", "Unable to determine reliably"
         ),
-        "type": final_result["type"],
-        "model": final_result["model"],
-        "reason": final_result["reason"],
-        "script": script,
+        "confidence": round(
+            float(final_result.get("confidence", 0.0)), 2
+        ),
+        "type": final_result.get("type", "Uncertain"),
+        "model": final_result.get(
+            "model", "Script-Constrained Evidence Fusion"
+        ),
+        "reason": final_result.get(
+            "reason", "No reliable decision was available."
+        ),
+        "script": script_analysis.get("primary", "Unknown"),
         "transformer_language": transformer_language,
         "transformer_confidence": round(
-            float(transformer_confidence),
-            2,
+            float(transformer_confidence), 2
         ),
     }
-
 
 def sanitize_file_name(file_name: str) -> str:
     clean_name = re.sub(
@@ -838,12 +822,17 @@ def process_csv_batch(
     transformer_languages = []
     transformer_confidences = []
 
+    batch_detection_cache = {}
+
     for value in result_dataframe[
         text_column
     ].tolist():
-        detection = detect_single_csv_text(
-            value
-        )
+        cache_key = "<EMPTY>" if pd.isna(value) else str(value).strip()
+        if cache_key in batch_detection_cache:
+            detection = dict(batch_detection_cache[cache_key])
+        else:
+            detection = detect_single_csv_text(value)
+            batch_detection_cache[cache_key] = dict(detection)
 
         detected_languages.append(
             detection["language"]
@@ -1050,7 +1039,8 @@ def process_csv_batch(
 **Rows Processed in This Batch:** {processed_rows}  
 **Total Source Rows:** {total_rows}  
 **New Rows Added to Combined Result:** {new_rows_added}  
-**Existing Combined Rows Updated:** {existing_rows_updated}
+**Existing Combined Rows Updated:** {existing_rows_updated}  
+**Batch Speed Mode:** {"Adaptive transformer" if CSV_USE_TRANSFORMER else "Fast — transformer skipped per row"}
 
 ## Current Batch Language Summary
 

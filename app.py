@@ -75,7 +75,7 @@ def main() -> None:
     print("  Rendering    : client-side mode (SSR disabled for PrismOS UI stability)")
     print("  First model loads may take longer because models are cached locally.")
     print("  Press Ctrl + C to stop the application.\n")
-
+ 
     favicon = PROJECT_ROOT / "assets" / "favicon.svg"
 
     demo.launch(
